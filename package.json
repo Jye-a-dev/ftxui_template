@@ -1,0 +1,25 @@
+{
+  "name": "ftxuicli",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/cli.mjs dev",
+    "build": "node scripts/cli.mjs build",
+    "start": "node scripts/cli.mjs start",
+    "type-check": "node scripts/cli.mjs build",
+    "lint": "clang-format --dry-run --Werror src/main.cpp src/config/env.hpp src/config/env.cpp src/lib/fs.hpp src/lib/fs.cpp src/lib/printer.hpp src/lib/printer.cpp src/lib/prompt.hpp src/lib/prompt.cpp src/lib/config_loader.hpp src/lib/config_loader.cpp src/commands/example/example_schemas.hpp src/commands/example/example_schemas.cpp src/commands/example/example_service.hpp src/commands/example/example_service.cpp src/commands/example/example_command.hpp src/commands/example/example_command.cpp src/commands/tui/tui_command.hpp src/commands/tui/tui_command.cpp src/commands/completion/completion_command.hpp src/commands/completion/completion_command.cpp && npx prettier --check \"**/*.{json,md,mjs}\"",
+    "format": "clang-format -i src/main.cpp src/config/env.hpp src/config/env.cpp src/lib/fs.hpp src/lib/fs.cpp src/lib/printer.hpp src/lib/printer.cpp src/lib/prompt.hpp src/lib/prompt.cpp src/lib/config_loader.hpp src/lib/config_loader.cpp src/commands/example/example_schemas.hpp src/commands/example/example_schemas.cpp src/commands/example/example_service.hpp src/commands/example/example_service.cpp src/commands/example/example_command.hpp src/commands/example/example_command.cpp src/commands/tui/tui_command.hpp src/commands/tui/tui_command.cpp src/commands/completion/completion_command.hpp src/commands/completion/completion_command.cpp && npx prettier --write \"**/*.{json,md,mjs}\"",
+    "test": "node scripts/cli.mjs test"
+  },
+  "lint-staged": {
+    "*.{cpp,hpp}": "clang-format -i",
+    "*.{json,md,mjs}": "prettier --write"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1"
+  }
+}

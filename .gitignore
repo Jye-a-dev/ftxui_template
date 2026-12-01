@@ -1,0 +1,8 @@
+.env
+.env.local
+build/
+bin/
+obj/
+nupkg/
+node_modules/
+!.env.example
